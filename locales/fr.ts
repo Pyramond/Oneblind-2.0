@@ -90,7 +90,8 @@ export default {
     import: {
       btn: "Importer une structure des blinds",
       title: "Importer une structure des blinds",
-      description: "Importer une structure des blinds depuis un fichier ou un lien de partage",
+      description:
+        "Importer une structure des blinds depuis un fichier ou un lien de partage",
       fileBtn: "Importer depuis un fichier",
       linkBtn: "Importer depuis un lien",
       linkPlaceholder: "Coller le lien de partage ici",

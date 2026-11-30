@@ -6,11 +6,10 @@ import { useBlinds } from "@/contexts/BlindsContext";
 import { useState } from "react";
 
 export default function ExportBlindBtn({ id }: { id: string }) {
-
   const t = useI18n();
   const { getBlindStructureById } = useBlinds();
 
-  const [copied, setCopied] =  useState(false);
+  const [copied, setCopied] = useState(false);
 
   function handleExport(): void {
     const structure = getBlindStructureById(id);
@@ -32,21 +31,20 @@ export default function ExportBlindBtn({ id }: { id: string }) {
   function createShareLink(): string {
     const structure = getBlindStructureById(id);
     const base =
-        typeof window !== "undefined"
-            ? window.location.origin
-            : "https://oneblind.app";
+      typeof window !== "undefined"
+        ? window.location.origin
+        : "https://oneblind.app";
     const data = encodeURIComponent(JSON.stringify(structure));
     return `${base}/shared?d=${data}`;
   }
 
   async function handleCopy(): Promise<void> {
-
     await navigator.clipboard.writeText(createShareLink());
     setCopied(true);
 
     setTimeout(() => {
       setCopied(false);
-    }, 800)
+    }, 800);
   }
 
   return (
@@ -58,13 +56,27 @@ export default function ExportBlindBtn({ id }: { id: string }) {
           </Button>
         </Dialog.Trigger>
 
-        <Dialog.Content >
+        <Dialog.Content>
           <Dialog.Title>{t("blinds.export.title")}</Dialog.Title>
-          <Dialog.Description size="2" mb="4">{t("blinds.export.description")}</Dialog.Description>
+          <Dialog.Description size="2" mb="4">
+            {t("blinds.export.description")}
+          </Dialog.Description>
 
           <div className={"flex flex-row gap-3"}>
-            <Button onClick={handleExport}>{t("blinds.export.downloadBtn")}</Button>
-            <Button color={copied ? "green" : undefined} variant={"soft"} onClick={handleCopy}>{t(copied ? "blinds.export.linkCopiedBtn" : "blinds.export.linkBtn")}</Button>
+            <Button onClick={handleExport}>
+              {t("blinds.export.downloadBtn")}
+            </Button>
+            <Button
+              color={copied ? "green" : undefined}
+              variant={"soft"}
+              onClick={handleCopy}
+            >
+              {t(
+                copied
+                  ? "blinds.export.linkCopiedBtn"
+                  : "blinds.export.linkBtn",
+              )}
+            </Button>
           </div>
 
           <Flex gap="3" mt="4" justify="end">
@@ -76,7 +88,6 @@ export default function ExportBlindBtn({ id }: { id: string }) {
           </Flex>
         </Dialog.Content>
       </Dialog.Root>
-
     </>
   );
 }

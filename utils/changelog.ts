@@ -8,31 +8,23 @@ export interface ChangelogEntry {
 }
 
 export const changelog: ChangelogEntry[] = [
-    {
-      version: "2.4.0",
-      date: "2026",
-      changes: {
-        fr: [
-            "Ajout d'un bouton Add-On"
-        ],
-        en: [
-            "Add Add-On button"
-        ]
-      }
+  {
+    version: "2.4.0",
+    date: "2026",
+    changes: {
+      fr: ["Ajout d'un bouton Add-On"],
+      en: ["Add Add-On button"],
     },
-    {
-      version: "2.3.0",
-      date: "2026-09-26",
-      changes: {
-        fr: [
-            "Affichage de l'heure sur l'écran de tournoi"
-        ],
-        en: [
-            "Display time on tournament screen"
-        ]
-      }
+  },
+  {
+    version: "2.3.0",
+    date: "2026-09-26",
+    changes: {
+      fr: ["Affichage de l'heure sur l'écran de tournoi"],
+      en: ["Display time on tournament screen"],
     },
-    {
+  },
+  {
     version: "2.2.0",
     date: "2026-06-02",
     changes: {
@@ -45,7 +37,7 @@ export const changelog: ChangelogEntry[] = [
         "Améliorations de l'UI/UX",
         "Export/Import des structure des blinds en JSON et via un lien",
         "Correction des bouton retour",
-        "Correction de l'URL de retour lors d'une connextion Spotify"
+        "Correction de l'URL de retour lors d'une connextion Spotify",
       ],
       en: [
         "Spotify: display currently playing track in tournament",
@@ -56,7 +48,7 @@ export const changelog: ChangelogEntry[] = [
         "UI/UX improvements",
         "Export/Import blind structures into JSON file and link",
         "Fix back buttons",
-        "Fix back URL in spotify connection"
+        "Fix back URL in spotify connection",
       ],
     },
   },

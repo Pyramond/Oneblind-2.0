@@ -12,8 +12,8 @@ export default async function BlindsPage() {
       <div className="flex flex-row items-center justify-between mb-13">
         <Title level={"h2"}>{t("blinds.title")}</Title>
         <div className="flex flex-row items-center justify-between gap-2">
-            <ImportBlindBtn />
-            <CreateBlindStructure />
+          <ImportBlindBtn />
+          <CreateBlindStructure />
         </div>
       </div>
       <BlindStructureList />

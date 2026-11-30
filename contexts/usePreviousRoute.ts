@@ -1,20 +1,20 @@
-import { useEffect } from 'react'
-import { usePathname } from 'next/navigation'
+import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 
 export function usePreviousRoute() {
-    const pathname = usePathname()
+  const pathname = usePathname();
 
-    useEffect(() => {
-        const current = localStorage.getItem('currentRoute')
+  useEffect(() => {
+    const current = localStorage.getItem("currentRoute");
 
-        if (current && current !== pathname) {
-            localStorage.setItem("previousRoute", current)
-        }
+    if (current && current !== pathname) {
+      localStorage.setItem("previousRoute", current);
+    }
 
-        localStorage.setItem('currentRoute', pathname)
-    }, [pathname])
+    localStorage.setItem("currentRoute", pathname);
+  }, [pathname]);
 }
 
 export function getPreviousRoute(): string | null {
-    return localStorage.getItem("previousRoute")
+  return localStorage.getItem("previousRoute");
 }

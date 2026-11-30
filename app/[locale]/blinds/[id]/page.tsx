@@ -27,7 +27,7 @@ export default function BlindStructurePage() {
 
       <div className="flex flex-row items-center gap-2">
         <ExportBlindBtn id={id} />
-        <DeleteBlindBtn id={id} replace={true}/>
+        <DeleteBlindBtn id={id} replace={true} />
       </div>
 
       <Table.Root>

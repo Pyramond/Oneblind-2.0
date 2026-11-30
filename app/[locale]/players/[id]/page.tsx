@@ -30,7 +30,7 @@ export default function PlayerProfilePage() {
   return (
     <div className={"flex flex-col gap-13"}>
       <div>
-          <GoBackBtn />
+        <GoBackBtn />
       </div>
 
       <div className="flex justify-center px-6">

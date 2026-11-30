@@ -83,7 +83,12 @@ export function TournamentRunnerProvider({
       const winner = remaining[0];
       const points: number = calculatePoints(1, participations.length);
       const earnedPoints = tournament.countPoints ? points : 0;
-      void updateParticipationRank(tournament.id!, winner.playerId, 1, earnedPoints);
+      void updateParticipationRank(
+        tournament.id!,
+        winner.playerId,
+        1,
+        earnedPoints,
+      );
       if (tournament.countPoints) void addPoints(winner.playerId, points);
     }
     await finishTournamentInDB(tournament.id!);

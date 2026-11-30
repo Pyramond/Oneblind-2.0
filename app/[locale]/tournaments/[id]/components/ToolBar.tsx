@@ -17,7 +17,7 @@ export default function ToolBar() {
         onEliminate={eliminatePlayer}
       />
       <RebuyBtn />
-        <AddonBtn />
+      <AddonBtn />
       <DisplayBlindStructureBtn />
       <DisplayTableBtn />
     </div>

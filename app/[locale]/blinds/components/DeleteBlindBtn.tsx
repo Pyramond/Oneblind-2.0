@@ -3,9 +3,15 @@
 import { Button, AlertDialog } from "@radix-ui/themes";
 import { useI18n } from "@/locales/client";
 import { useBlinds } from "@/contexts/BlindsContext";
-import {useRouter} from "next/navigation";
+import { useRouter } from "next/navigation";
 
-export default function DeleteBlindBtn({ id, replace }: { id: string, replace?: boolean }) {
+export default function DeleteBlindBtn({
+  id,
+  replace,
+}: {
+  id: string;
+  replace?: boolean;
+}) {
   const t = useI18n();
   const router = useRouter();
   const { removeBlindStructure, getBlindStructureById } = useBlinds();
@@ -13,7 +19,7 @@ export default function DeleteBlindBtn({ id, replace }: { id: string, replace?: 
 
   function handleDelete(): void {
     removeBlindStructure(id);
-    if(replace) router.replace("/blinds");
+    if (replace) router.replace("/blinds");
   }
 
   return (

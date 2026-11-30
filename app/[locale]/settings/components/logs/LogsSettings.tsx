@@ -47,11 +47,16 @@ export default function LogsSettings() {
           <p className="text-sm text-gray-500">{t("logs.empty")}</p>
         )}
         {logs.map((log) => (
-          <div key={log.id} className="flex flex-row items-center gap-2 text-sm">
+          <div
+            key={log.id}
+            className="flex flex-row items-center gap-2 text-sm"
+          >
             <Badge color={ACTION_COLOR[log.action]} size="1">
               {actionLabel[log.action]}
             </Badge>
-            <span className="text-gray-400">{collectionLabel[log.collection]}</span>
+            <span className="text-gray-400">
+              {collectionLabel[log.collection]}
+            </span>
             {log.info && <span className="truncate max-w-40">{log.info}</span>}
             <span className="text-gray-500 ml-auto shrink-0">
               {new Date(log.date.seconds * 1000).toLocaleString()}
