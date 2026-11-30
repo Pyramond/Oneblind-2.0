@@ -12,6 +12,7 @@ import DocumentationLink from "@/app/[locale]/settings/components/informations/D
 import LogsSettings from "@/app/[locale]/settings/components/logs/LogsSettings";
 import AlertSoundSelection from "@/app/[locale]/settings/components/appearance/AlertSoundSelection";
 import SpotifyLogin from "@/app/[locale]/settings/components/spotify/SpotifyLogin";
+import SpotifySettings from "@/app/[locale]/settings/components/appearance/SpotifySettings";
 
 export default async function SettingsPage() {
   const t = await getI18n();
@@ -34,6 +35,7 @@ export default async function SettingsPage() {
           <RadiusSelection />
           <LogoThemeSelection />
           <AlertSoundSelection />
+          <SpotifySettings />
         </SettingsCard>
 
         <SettingsCard title={"Spotify"}>

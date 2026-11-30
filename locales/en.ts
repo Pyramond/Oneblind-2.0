@@ -364,6 +364,12 @@ export default {
           silent: "Silent",
         },
       },
+      spotify: {
+        title: "Spotify",
+        enableLabel: "Spotify component visibility",
+        enabled: "Enabled",
+        disabled: "Disabled",
+      },
     },
 
     spotify: {
