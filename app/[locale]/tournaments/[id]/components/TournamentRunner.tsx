@@ -67,8 +67,8 @@ function TournamentRunnerContent() {
         </Card>
 
         <Card className="m-6">
-          <ToolBar />
           <TournamentInformations />
+          <ToolBar />
           <SpotifyDisplay />
         </Card>
 

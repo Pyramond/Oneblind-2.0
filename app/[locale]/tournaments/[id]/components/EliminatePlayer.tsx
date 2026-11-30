@@ -6,6 +6,8 @@ import { useUsers } from "@/contexts/UsersContext";
 import { useI18n } from "@/locales/client";
 import { Button, Dialog, Flex, Text } from "@radix-ui/themes";
 import { CrossCircledIcon } from "@radix-ui/react-icons";
+import ToolBarBtn from "@/app/[locale]/tournaments/[id]/components/ToolBarBtn";
+import { useTournamentRunner } from "@/contexts/TournamentRunnerContext";
 
 interface Props {
   participations: TournamentParticipation[];
@@ -19,6 +21,7 @@ export default function EliminatePlayer({
   const { getUserById } = useUsers();
   const t = useI18n();
   const [open, setOpen] = useState(false);
+  const { remaining } = useTournamentRunner();
 
   const handleEliminate = (playerId: string) => {
     onEliminate(playerId);
@@ -28,9 +31,13 @@ export default function EliminatePlayer({
   return (
     <Dialog.Root open={open} onOpenChange={setOpen}>
       <Dialog.Trigger>
-        <Button variant="soft" color="red">
-          <CrossCircledIcon /> {t("tournaments.runner.eliminate.btn")}
-        </Button>
+        <ToolBarBtn
+          size={"large"}
+          title={t("tournaments.runner.eliminate.title")}
+          description={`${remaining.length} ${t("common.remaining")}`}
+          icon={<CrossCircledIcon />}
+          variant={"danger"}
+        />
       </Dialog.Trigger>
 
       <Dialog.Content maxWidth="400px">

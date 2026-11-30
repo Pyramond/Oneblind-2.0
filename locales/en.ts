@@ -11,6 +11,12 @@ export default {
     open: "Open",
     error: "Error",
     edit: "Edit",
+
+    remaining: "remaining",
+
+    poker: {
+      chips: "chips",
+    },
   },
 
   spotify: {

@@ -3,8 +3,6 @@
 import EliminatePlayer from "@/app/[locale]/tournaments/[id]/components/EliminatePlayer";
 import { useTournamentRunner } from "@/contexts/TournamentRunnerContext";
 import RebuyBtn from "@/app/[locale]/tournaments/[id]/components/RebuyBtn";
-import DisplayBlindStructureBtn from "@/app/[locale]/tournaments/[id]/components/DisplayBlindStructureBtn";
-import DisplayTableBtn from "@/app/[locale]/tournaments/[id]/components/DisplayTableBtn";
 import AddonBtn from "@/app/[locale]/tournaments/[id]/components/AddonBtn";
 
 export default function ToolBar() {
@@ -18,8 +16,10 @@ export default function ToolBar() {
       />
       <RebuyBtn />
       <AddonBtn />
-      <DisplayBlindStructureBtn />
-      <DisplayTableBtn />
+      {/**
+         <DisplayBlindStructureBtn />
+         <DisplayTableBtn />
+        **/}
     </div>
   );
 }
