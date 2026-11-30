@@ -3,6 +3,8 @@ import { Button, Dialog, Flex, Badge, Table } from "@radix-ui/themes";
 import { useI18n } from "@/locales/client";
 import { useTournamentRunner } from "@/contexts/TournamentRunnerContext";
 import { BlindStructure } from "@/interfaces/blindStructure.interface";
+import ToolBarBtn from "@/app/[locale]/tournaments/[id]/components/ToolBarBtn";
+import { LayersIcon } from "@radix-ui/react-icons";
 
 export default function DisplayBlindStructureBtn(): ReactNode {
   const t = useI18n();
@@ -13,9 +15,11 @@ export default function DisplayBlindStructureBtn(): ReactNode {
   return (
     <Dialog.Root>
       <Dialog.Trigger>
-        <Button color={"gray"} variant={"soft"}>
-          {t("tournaments.runner.blindStructure")}
-        </Button>
+        <ToolBarBtn
+          size={"medium"}
+          title={t("tournaments.runner.blindStructure")}
+          icon={<LayersIcon />}
+        />
       </Dialog.Trigger>
 
       <Dialog.Content maxWidth="450px">
