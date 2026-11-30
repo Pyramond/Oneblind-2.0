@@ -12,8 +12,16 @@ export const changelog: ChangelogEntry[] = [
     version: "2.4.0",
     date: "2026",
     changes: {
-      fr: ["Ajout d'un bouton Add-On"],
-      en: ["Add Add-On button"],
+      fr: [
+        "Ajout d'un bouton Add-On",
+        "Possibilité de désactiver le composant Spotify",
+        "Redesign des boutons d'action dans un tournoi",
+      ],
+      en: [
+        "Add Add-On button",
+        "Ability to disable Spotify component",
+        "Redesign action buttons in a tournament",
+      ],
     },
   },
   {
