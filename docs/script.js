@@ -60,6 +60,7 @@ function closeSidebar() {
 }
 
 menuBtn?.addEventListener('click', () => {
+  // eslint-disable-next-line @typescript-eslint/no-unused-expressions
   sidebar.classList.contains('open') ? closeSidebar() : openSidebar();
 });
 

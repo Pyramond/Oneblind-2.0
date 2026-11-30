@@ -1,11 +1,9 @@
 "use client";
 
 import { useParams } from "next/navigation";
-import { useEffect, useState } from "react";
 import Title from "@/components/Title/Title";
 import { useI18n } from "@/locales/client";
 import { useBlinds } from "@/contexts/BlindsContext";
-import { BlindStructure } from "@/interfaces/blindStructure.interface";
 import { Table, Badge } from "@radix-ui/themes";
 import DeleteBlindBtn from "@/app/[locale]/blinds/components/DeleteBlindBtn";
 import ExportBlindBtn from "@/app/[locale]/blinds/components/ExportBlindBtn";
@@ -18,11 +16,7 @@ export default function BlindStructurePage() {
   const t = useI18n();
   const { getBlindStructureById } = useBlinds();
 
-  const [blindStructure, setBlindStructure] = useState<BlindStructure>();
-
-  useEffect(() => {
-    setBlindStructure(getBlindStructureById(id));
-  }, [getBlindStructureById, id]);
+  const blindStructure = getBlindStructureById(id);
 
   return (
     <div className={"flex flex-col gap-13"}>
