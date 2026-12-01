@@ -10,6 +10,7 @@ import {
   TrackPreviousIcon,
 } from "@radix-ui/react-icons";
 import playAlert from "@/utils/playAlert";
+import { useTournamentRunner } from "@/contexts/TournamentRunnerContext";
 
 interface Props {
   duration: number;
@@ -34,6 +35,11 @@ export default function Timer({
 }: Props) {
   const [timeRemaining, setTimeRemaining] = useState(duration);
   const [playing, setPlaying] = useState(currentStep !== 0);
+  const { startTournament } = useTournamentRunner();
+
+  useEffect(() => {
+    if (playing) startTournament();
+  }, [playing, startTournament]);
 
   // Tick every second
   useEffect(() => {

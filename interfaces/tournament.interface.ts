@@ -1,5 +1,12 @@
 import { DateInterface } from "@/interfaces/date.interface";
 
+export interface EndingInformation {
+  startedAt: Date;
+  endedAt: Date;
+  rebuyCount: number;
+  addOnCount: number;
+}
+
 export interface Tournament {
   id?: string;
   name: string;
@@ -8,6 +15,7 @@ export interface Tournament {
   blindStructureId: string;
   date?: DateInterface;
   finished: boolean;
+  endingInformation?: EndingInformation;
 }
 
 export interface TournamentParticipation {

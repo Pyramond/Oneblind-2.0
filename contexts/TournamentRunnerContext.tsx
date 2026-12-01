@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useState } from "react";
 import {
+  EndingInformation,
   Tournament,
   TournamentParticipation,
 } from "@/interfaces/tournament.interface";
@@ -21,6 +22,11 @@ interface TournamentRunnerContextType {
   remaining: TournamentParticipation[];
   rankings: TournamentParticipation[];
   totalStack: number;
+  startedAt: Date | null;
+  endedAt: Date | null;
+  rebuyCount: number;
+  addonCount: number;
+  startTournament: () => void;
   addRebuy: () => void;
   addAddon: () => void;
   goToPrev: () => void;
@@ -58,6 +64,10 @@ export function TournamentRunnerProvider({
   const [totalStack, setTotalStack] = useState<number>(
     tournament.startingStack * remaining.length,
   );
+  const [startedAt, setStartedAt] = useState<Date | null>(null);
+  const [endedAt, setEndedAt] = useState<Date | null>(null);
+  const [rebuyCount, setRebuyCount] = useState<number>(0);
+  const [addonCount, setAddonCount] = useState<number>(0);
 
   const goToPrev = () => setCurrentStep((i) => Math.max(0, i - 1));
   const goToNext = () =>
@@ -91,17 +101,30 @@ export function TournamentRunnerProvider({
       );
       if (tournament.countPoints) void addPoints(winner.playerId, points);
     }
-    await finishTournamentInDB(tournament.id!);
+    setEndedAt(new Date());
+
+    const endingInformation: EndingInformation = {
+      startedAt: startedAt || new Date(),
+      endedAt: endedAt || new Date(),
+      rebuyCount: rebuyCount,
+      addOnCount: addonCount,
+    };
+
+    await finishTournamentInDB(tournament.id!, endingInformation);
+  };
+
+  const startTournament = (): void => {
+    setStartedAt((prev) => prev ?? new Date());
   };
 
   const addRebuy = (): void => {
-    const newTotal = totalStack + tournament.startingStack;
-    setTotalStack(newTotal);
+    setTotalStack((prev) => prev + tournament.startingStack);
+    setRebuyCount((prev) => prev + 1);
   };
 
   const addAddon = (): void => {
-    const newTotal = totalStack + tournament.startingStack;
-    setTotalStack(newTotal);
+    setTotalStack((prev) => prev + tournament.startingStack);
+    setAddonCount((prev) => prev + 1);
   };
 
   const getBlindStructure = (): BlindStructure => {
@@ -122,6 +145,11 @@ export function TournamentRunnerProvider({
         remaining,
         rankings,
         totalStack,
+        startedAt,
+        endedAt,
+        rebuyCount,
+        addonCount,
+        startTournament,
         addRebuy,
         addAddon,
         goToPrev,

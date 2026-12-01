@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  EndingInformation,
   Tournament,
   TournamentParticipation,
 } from "@/interfaces/tournament.interface";
@@ -49,7 +50,10 @@ type TournamentsContextType = {
     rank: number,
     points: number,
   ) => Promise<void>;
-  finishTournament: (id: string) => Promise<void>;
+  finishTournament: (
+    id: string,
+    endingInformation: EndingInformation,
+  ) => Promise<void>;
 };
 
 const TournamentContext = createContext<TournamentsContextType | null>(null);
@@ -215,11 +219,17 @@ export function TournamentProvider({ children }: { children: ReactNode }) {
     }
   };
 
-  const finishTournament = async (id: string) => {
+  const finishTournament = async (
+    id: string,
+    endingInformation: EndingInformation,
+  ) => {
     const db = getFirebaseConfig();
     if (!db) return;
     try {
-      await updateDoc(doc(db, "tournaments", id), { finished: true });
+      await updateDoc(doc(db, "tournaments", id), {
+        finished: true,
+        endingInformation: endingInformation,
+      });
       await log("tournaments", "update", `${id}: finished`);
       await update();
     } catch (error) {
