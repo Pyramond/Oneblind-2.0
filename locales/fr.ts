@@ -16,6 +16,7 @@ export default {
 
     poker: {
       chips: "jetons",
+      blind: "Structure des blinds",
     },
   },
 

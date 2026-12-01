@@ -1,7 +1,7 @@
 "use client";
 
 import { ReactNode, useEffect, useState } from "react";
-import { useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import { useTournaments } from "@/contexts/TournamentsContext";
 import {
   Tournament,
@@ -18,6 +18,8 @@ export default function TournamentDashboardPage(): ReactNode {
   const params = useParams();
   const id = params.id as string;
 
+  const router = useRouter();
+
   const { getTournamentById, removeParticipation } = useTournaments();
   const { getBlindStructureById } = useBlinds();
   const { getUserById } = useUsers();
@@ -30,13 +32,22 @@ export default function TournamentDashboardPage(): ReactNode {
     participations: TournamentParticipation[] | undefined;
   } = getTournamentById(id);
 
+  const isFinished = tournament.tournament?.finished;
+
+  // Verify if tournament is finished, if finished user is redirected to summary page
   useEffect(() => {
+    if (isFinished) router.replace(`/tournaments/${id}/summary`);
+  }, [isFinished, id, router]);
+
+  useEffect(() => {
+    // Verify if all players are created, if a player is deleted his participation will be deleted too
     tournament.participations?.forEach((participation) => {
       if (!getUserById(participation.playerId)) {
         removeParticipation(id, participation.playerId);
       }
     });
 
+    // Verify if blind structure is not deleted
     if (!getBlindStructureById(tournament.tournament?.blindStructureId)) {
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setCanStart(false);
@@ -50,27 +61,7 @@ export default function TournamentDashboardPage(): ReactNode {
     tournament.tournament?.blindStructureId,
   ]);
 
-  if (tournament.tournament?.finished)
-    return (
-      <div className="flex min-h-screen items-center justify-center">
-        <Card size="4" className="w-full max-w-sm">
-          <Flex direction="column" align="center" gap="4">
-            <Heading size="6" color="red">
-              {t("tournaments.dashboard.finished.title")}
-            </Heading>
-            <Text color="gray" align="center">
-              {t("tournaments.dashboard.finished.description")}
-            </Text>
-
-            <Link href={"/tournaments"}>
-              <Button size={"3"}>
-                {t("tournaments.dashboard.finished.btn")}
-              </Button>
-            </Link>
-          </Flex>
-        </Card>
-      </div>
-    );
+  if (isFinished) return null;
 
   if (!canStart)
     return (

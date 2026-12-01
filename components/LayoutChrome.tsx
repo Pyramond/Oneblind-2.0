@@ -17,7 +17,7 @@ export default function LayoutChrome({
   const pathname = usePathname();
   let isTournamentPage = /\/tournaments\/[^/]+/.test(pathname);
 
-  if (pathname.endsWith("/recap")) isTournamentPage = false;
+  if (pathname.endsWith("/summary")) isTournamentPage = false;
 
   // Tournament pages are not tracked as previous route
   usePreviousRoute(!isTournamentPage);
