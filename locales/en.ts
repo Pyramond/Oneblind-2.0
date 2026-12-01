@@ -14,9 +14,13 @@ export default {
 
     remaining: "remaining",
 
+    time: "time",
+
     poker: {
       chips: "chips",
       blind: "Blind structure",
+      rebuy: "recave",
+      addOn: "addOn",
     },
   },
 

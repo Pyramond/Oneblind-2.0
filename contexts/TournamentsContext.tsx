@@ -79,6 +79,7 @@ export function TournamentProvider({ children }: { children: ReactNode }) {
         startingStack: doc.data().startingStack,
         date: doc.data().date,
         finished: doc.data().finished,
+        endingInformation: doc.data().endingInformation,
       }));
 
       setTournaments(tournamentsList);

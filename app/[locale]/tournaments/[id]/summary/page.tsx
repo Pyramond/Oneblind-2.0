@@ -9,6 +9,8 @@ import {
 } from "@/interfaces/tournament.interface";
 import { useParams } from "next/navigation";
 import SummaryInformations from "@/app/[locale]/tournaments/[id]/summary/components/SummaryInformations";
+import GoBackBtn from "@/components/GoBackBtn";
+import { notFound } from "next/navigation";
 
 export default function SummaryPage(): ReactNode {
   const params = useParams();
@@ -21,14 +23,18 @@ export default function SummaryPage(): ReactNode {
     participations: TournamentParticipation[] | undefined;
   } = getTournamentById(id);
 
+  if (!tournament.tournament) notFound();
+
   return (
     <>
-      <div className="mb-13">
-        <Title level={"h2"}> {tournament?.tournament?.name ?? "Error"} </Title>
+      <div className="flex flex-row items-center gap-2 mb-13">
+        <GoBackBtn />
+        <Title level={"h2"}> {tournament?.tournament?.name ?? ""} </Title>
       </div>
-      {tournament.tournament && (
+      <div>
+        <Title level={"h3"}>Informations</Title>
         <SummaryInformations tournament={tournament.tournament} />
-      )}
+      </div>
     </>
   );
 }

@@ -1,8 +1,8 @@
 import { DateInterface } from "@/interfaces/date.interface";
 
 export interface EndingInformation {
-  startedAt: Date;
-  endedAt: Date;
+  startedAt: Date | DateInterface;
+  endedAt: Date | DateInterface;
   rebuyCount: number;
   addOnCount: number;
 }
