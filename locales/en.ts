@@ -264,6 +264,8 @@ export default {
       blindStructureNotFound: "Blind structure not found",
       blindStructureNotFoundTooltipContent:
         "The blind structure is missing or has been deleted. The tournament cannot be started.",
+
+      summary: "Summary",
     },
   },
 

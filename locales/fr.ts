@@ -259,6 +259,8 @@ export default {
       blindStructureNotFound: "Structure des blinds inexistante",
       blindStructureNotFoundTooltipContent:
         "La structure des blinds est introuvable ou a été supprimée. Le tournoi ne peut pas être lancé.",
+
+      summary: "Résumé",
     },
   },
 
