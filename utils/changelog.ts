@@ -15,12 +15,14 @@ export const changelog: ChangelogEntry[] = [
       fr: [
         "Ajout d'un bouton Add-On",
         "Possibilité de désactiver le composant Spotify",
-        "Redesign des boutons d'action dans un tournoi",
+        "Redesign des boutons d'action et du header dans la page tournoi",
+        "Création de la page récapitulatif d'un tournoi",
       ],
       en: [
         "Add Add-On button",
         "Ability to disable Spotify component",
-        "Redesign action buttons in a tournament",
+        "Redesign action buttons and header in tournament page",
+        "Create tournament summary page",
       ],
     },
   },
