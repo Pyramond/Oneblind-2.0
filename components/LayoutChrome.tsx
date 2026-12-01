@@ -15,14 +15,16 @@ export default function LayoutChrome({
   aside: ReactNode;
 }) {
   const pathname = usePathname();
-  const isTournamentPage = /\/tournaments\/[^/]+/.test(pathname);
+  let isTournamentPage = /\/tournaments\/[^/]+/.test(pathname);
+
+  if (pathname.endsWith("/recap")) isTournamentPage = false;
+
+  // Tournament pages are not tracked as previous route
+  usePreviousRoute(!isTournamentPage);
 
   if (isTournamentPage) {
     return <MobileBlock>{children}</MobileBlock>;
   }
-
-  // eslint-disable-next-line react-hooks/rules-of-hooks
-  usePreviousRoute();
 
   return (
     <MobileBlock>
