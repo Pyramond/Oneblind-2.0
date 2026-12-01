@@ -11,6 +11,7 @@ import { useParams } from "next/navigation";
 import SummaryInformations from "@/app/[locale]/tournaments/[id]/summary/components/SummaryInformations";
 import GoBackBtn from "@/components/GoBackBtn";
 import { notFound } from "next/navigation";
+import Podium from "@/app/[locale]/tournaments/[id]/summary/components/Podium";
 
 export default function SummaryPage(): ReactNode {
   const params = useParams();
@@ -32,8 +33,16 @@ export default function SummaryPage(): ReactNode {
         <Title level={"h2"}> {tournament?.tournament?.name ?? ""} </Title>
       </div>
       <div>
-        <Title level={"h3"}>Informations</Title>
-        <SummaryInformations tournament={tournament.tournament} />
+        <div>
+          <Title level={"h3"}>Informations</Title>
+          <SummaryInformations tournament={tournament.tournament} />
+        </div>
+        <div className={"mt-5"}>
+          <Title level={"h3"}>Joueurs</Title>
+          <div className={"w-11/12 mx-auto mt-5"}>
+            <Podium participations={tournament.participations} />
+          </div>
+        </div>
       </div>
     </>
   );
