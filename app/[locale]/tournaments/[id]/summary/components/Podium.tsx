@@ -2,12 +2,7 @@ import { ReactNode } from "react";
 import { TournamentParticipation } from "@/interfaces/tournament.interface";
 import PodiumPlace from "@/app/[locale]/tournaments/[id]/summary/components/PodiumPlace";
 import { useUsers } from "@/contexts/UsersContext";
-
-interface PodiumPlayer {
-  name: string;
-  rank: number;
-  points: number;
-}
+import PodiumPlayer from "@/interfaces/podiumPlayer.interface";
 
 export default function Podium({
   participations,
@@ -35,30 +30,10 @@ export default function Podium({
     return (
       <div className={"flex flex-col gap-4"}>
         <div>
-          <PodiumPlace
-            name={first.name}
-            rank={first.rank}
-            points={first.points}
-          />
+          <PodiumPlace {...first} />
         </div>
-        <div>
-          {second && (
-            <PodiumPlace
-              name={second.name}
-              rank={second.rank}
-              points={second.points}
-            />
-          )}
-        </div>
-        <div>
-          {third && (
-            <PodiumPlace
-              name={third.name}
-              rank={third.rank}
-              points={third.points}
-            />
-          )}
-        </div>
+        <div>{second && <PodiumPlace {...second} />}</div>
+        <div>{third && <PodiumPlace {...third} />}</div>
       </div>
     );
   }
@@ -66,42 +41,17 @@ export default function Podium({
   return (
     <div className="flex flex-col gap-4">
       <div className="grid grid-cols-3 items-start gap-4">
-        <div className="mt-8">
-          {second && (
-            <PodiumPlace
-              name={second.name}
-              rank={second.rank}
-              points={second.points}
-            />
-          )}
-        </div>
+        <div className="mt-8">{second && <PodiumPlace {...second} />}</div>
         <div>
-          <PodiumPlace
-            name={first.name}
-            rank={first.rank}
-            points={first.points}
-          />
+          <PodiumPlace {...first} />
         </div>
-        <div className="mt-12">
-          {third && (
-            <PodiumPlace
-              name={third.name}
-              rank={third.rank}
-              points={third.points}
-            />
-          )}
-        </div>
+        <div className="mt-12">{third && <PodiumPlace {...third} />}</div>
       </div>
 
       {others.length > 0 && (
         <div className="flex flex-col gap-2">
           {others.map((p) => (
-            <PodiumPlace
-              key={`${p.rank}-${p.name}`}
-              name={p.name}
-              rank={p.rank}
-              points={p.points}
-            />
+            <PodiumPlace key={`${p.rank}-${p.name}`} {...p} />
           ))}
         </div>
       )}
