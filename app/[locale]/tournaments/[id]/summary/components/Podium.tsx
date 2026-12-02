@@ -6,6 +6,7 @@ import { useUsers } from "@/contexts/UsersContext";
 interface PodiumPlayer {
   name: string;
   rank: number;
+  points: number;
 }
 
 export default function Podium({
@@ -21,6 +22,7 @@ export default function Podium({
     .map((p) => ({
       name: getUserById(p.playerId)?.name ?? "",
       rank: p.rank,
+      points: p.points ?? 0,
     }))
     .sort((a, b) => a.rank - b.rank);
 
@@ -33,13 +35,29 @@ export default function Podium({
     return (
       <div className={"flex flex-col gap-4"}>
         <div>
-          <PodiumPlace name={first.name} rank={first.rank} />
+          <PodiumPlace
+            name={first.name}
+            rank={first.rank}
+            points={first.points}
+          />
         </div>
         <div>
-          {second && <PodiumPlace name={second.name} rank={second.rank} />}
+          {second && (
+            <PodiumPlace
+              name={second.name}
+              rank={second.rank}
+              points={second.points}
+            />
+          )}
         </div>
         <div>
-          {third && <PodiumPlace name={third.name} rank={third.rank} />}
+          {third && (
+            <PodiumPlace
+              name={third.name}
+              rank={third.rank}
+              points={third.points}
+            />
+          )}
         </div>
       </div>
     );
@@ -49,13 +67,29 @@ export default function Podium({
     <div className="flex flex-col gap-4">
       <div className="grid grid-cols-3 items-start gap-4">
         <div className="mt-8">
-          {second && <PodiumPlace name={second.name} rank={second.rank} />}
+          {second && (
+            <PodiumPlace
+              name={second.name}
+              rank={second.rank}
+              points={second.points}
+            />
+          )}
         </div>
         <div>
-          <PodiumPlace name={first.name} rank={first.rank} />
+          <PodiumPlace
+            name={first.name}
+            rank={first.rank}
+            points={first.points}
+          />
         </div>
         <div className="mt-12">
-          {third && <PodiumPlace name={third.name} rank={third.rank} />}
+          {third && (
+            <PodiumPlace
+              name={third.name}
+              rank={third.rank}
+              points={third.points}
+            />
+          )}
         </div>
       </div>
 
@@ -66,6 +100,7 @@ export default function Podium({
               key={`${p.rank}-${p.name}`}
               name={p.name}
               rank={p.rank}
+              points={p.points}
             />
           ))}
         </div>

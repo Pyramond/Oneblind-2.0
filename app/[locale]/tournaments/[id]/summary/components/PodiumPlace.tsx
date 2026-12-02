@@ -3,9 +3,11 @@ import { ReactNode } from "react";
 export default function PodiumPlace({
   name,
   rank,
+  points,
 }: {
   name: string;
   rank: number;
+  points: number;
 }): ReactNode {
   let style: string = "bg-zinc-800";
 
@@ -14,12 +16,10 @@ export default function PodiumPlace({
   else if (rank === 3) style = "bg-taupe-700";
 
   return (
-    <div
-      className={`p-5 grid grid-cols-[1fr_minmax(0,auto)_1fr] items-center gap-2 rounded ${style}`}
-    >
+    <div className={`p-5 flex flex-row justify-between rounded ${style}`}>
       <span className={"justify-self-start font-bold"}>#{rank}</span>
       <span className={"text-center truncate"}>{name}</span>
-      <span aria-hidden />
+      <span className={"font-bold"}>+{points} pts</span>
     </div>
   );
 }
