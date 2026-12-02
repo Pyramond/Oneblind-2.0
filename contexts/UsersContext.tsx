@@ -24,6 +24,7 @@ import { log } from "@/utils/log";
 
 type UsersContextType = {
   users: User[];
+  loading: boolean;
   update: () => Promise<void>;
   addUser: (userName: string) => Promise<void>;
   getUserById: (id: string) => User | undefined;
@@ -35,10 +36,14 @@ const UsersContext = createContext<UsersContextType | null>(null);
 
 export function UsersProvider({ children }: { children: ReactNode }) {
   const [users, setUsers] = useState<User[]>([]);
+  const [loading, setLoading] = useState<boolean>(true);
 
   const update = async () => {
     const db = getFirebaseConfig();
-    if (!db) return;
+    if (!db) {
+      setLoading(false);
+      return;
+    }
     try {
       const q = query(collection(db, "users"));
       const querySnapshot = await getDocs(q);
@@ -53,6 +58,8 @@ export function UsersProvider({ children }: { children: ReactNode }) {
       setUsers(usersList);
     } catch (error) {
       console.error("Error fetching users:", error);
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -110,7 +117,15 @@ export function UsersProvider({ children }: { children: ReactNode }) {
 
   return (
     <UsersContext.Provider
-      value={{ users, update, addUser, getUserById, removeUser, addPoints }}
+      value={{
+        users,
+        loading,
+        update,
+        addUser,
+        getUserById,
+        removeUser,
+        addPoints,
+      }}
     >
       {children}
     </UsersContext.Provider>

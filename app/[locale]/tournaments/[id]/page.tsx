@@ -1,7 +1,7 @@
 "use client";
 
 import { ReactNode, useEffect, useState } from "react";
-import { useParams, useRouter } from "next/navigation";
+import { notFound, useParams, useRouter } from "next/navigation";
 import { useTournaments } from "@/contexts/TournamentsContext";
 import {
   Tournament,
@@ -20,9 +20,15 @@ export default function TournamentDashboardPage(): ReactNode {
 
   const router = useRouter();
 
-  const { getTournamentById, removeParticipation } = useTournaments();
-  const { getBlindStructureById } = useBlinds();
-  const { getUserById } = useUsers();
+  const {
+    getTournamentById,
+    removeParticipation,
+    loading: tournamentsLoading,
+  } = useTournaments();
+  const { getBlindStructureById, loading: blindsLoading } = useBlinds();
+  const { getUserById, loading: usersLoading } = useUsers();
+
+  const loading = tournamentsLoading || blindsLoading || usersLoading;
 
   const t = useI18n();
   const [canStart, setCanStart] = useState<boolean>(true);
@@ -40,6 +46,8 @@ export default function TournamentDashboardPage(): ReactNode {
   }, [isFinished, id, router]);
 
   useEffect(() => {
+    if (loading) return;
+
     // Verify if all players are created, if a player is deleted his participation will be deleted too
     tournament.participations?.forEach((participation) => {
       if (!getUserById(participation.playerId)) {
@@ -56,12 +64,15 @@ export default function TournamentDashboardPage(): ReactNode {
     getBlindStructureById,
     getUserById,
     id,
+    loading,
     removeParticipation,
     tournament.participations,
     tournament.tournament?.blindStructureId,
   ]);
 
-  if (isFinished) return null;
+  if (loading || isFinished) return null;
+
+  if (!tournament.tournament) notFound();
 
   if (!canStart)
     return (

@@ -17,13 +17,14 @@ export default function SummaryPage(): ReactNode {
   const params = useParams();
   const id = params.id as string;
 
-  const { getTournamentById } = useTournaments();
+  const { getTournamentById, loading } = useTournaments();
 
   const tournament: {
     tournament: Tournament | undefined;
     participations: TournamentParticipation[] | undefined;
   } = getTournamentById(id);
 
+  if (loading) return null;
   if (!tournament.tournament) notFound();
 
   return (

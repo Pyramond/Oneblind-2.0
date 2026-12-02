@@ -29,6 +29,7 @@ import { log } from "@/utils/log";
 type TournamentsContextType = {
   tournaments: Array<Tournament>;
   participations: Array<TournamentParticipation>;
+  loading: boolean;
   update: () => Promise<void>;
   addTournament: (tournament: Tournament, playerIds: string[]) => Promise<void>;
   updateTournament: (
@@ -63,10 +64,14 @@ export function TournamentProvider({ children }: { children: ReactNode }) {
   const [participations, setParticipations] = useState<
     TournamentParticipation[]
   >([]);
+  const [loading, setLoading] = useState<boolean>(true);
 
   const update = async () => {
     const db = getFirebaseConfig();
-    if (!db) return;
+    if (!db) {
+      setLoading(false);
+      return;
+    }
     try {
       const q = query(collection(db, "tournaments"));
       const querySnapshot = await getDocs(q);
@@ -97,6 +102,8 @@ export function TournamentProvider({ children }: { children: ReactNode }) {
       setParticipations(participationsList);
     } catch (error) {
       console.error("Error fetching tournaments:", error);
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -284,6 +291,7 @@ export function TournamentProvider({ children }: { children: ReactNode }) {
       value={{
         tournaments,
         participations,
+        loading,
         addTournament,
         updateTournament,
         update,
