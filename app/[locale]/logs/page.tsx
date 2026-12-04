@@ -2,9 +2,7 @@
 
 import Title from "@/components/Title/Title";
 import { useI18n } from "@/locales/client";
-import { Table, Badge, IconButton } from "@radix-ui/themes";
-import Link from "next/link";
-import { ArrowLeftIcon } from "@radix-ui/react-icons";
+import { Table, Badge } from "@radix-ui/themes";
 import { useEffect, useState } from "react";
 import { getLogs } from "@/utils/log";
 import { Log, DbAction, DbCollection } from "@/interfaces/log.interface";

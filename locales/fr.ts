@@ -11,6 +11,17 @@ export default {
     open: "Ouvrir",
     error: "Erreur",
     edit: "Modifier",
+
+    remaining: "restants",
+
+    time: "temps",
+
+    poker: {
+      chips: "jetons",
+      blind: "Structure des blinds",
+      rebuy: "recave",
+      addOn: "addOn",
+    },
   },
 
   spotify: {
@@ -90,7 +101,8 @@ export default {
     import: {
       btn: "Importer une structure des blinds",
       title: "Importer une structure des blinds",
-      description: "Importer une structure des blinds depuis un fichier ou un lien de partage",
+      description:
+        "Importer une structure des blinds depuis un fichier ou un lien de partage",
       fileBtn: "Importer depuis un fichier",
       linkBtn: "Importer depuis un lien",
       linkPlaceholder: "Coller le lien de partage ici",
@@ -208,6 +220,7 @@ export default {
         title: "Eliminer un joueur",
         description: "Sélectionnez le joueur à éliminer du tournoi.",
       },
+      addon: "Add-On",
       rebuy: "Recave",
       rebuys: "Recaves",
       endModal: {
@@ -250,6 +263,8 @@ export default {
       blindStructureNotFound: "Structure des blinds inexistante",
       blindStructureNotFoundTooltipContent:
         "La structure des blinds est introuvable ou a été supprimée. Le tournoi ne peut pas être lancé.",
+
+      summary: "Résumé",
     },
   },
 
@@ -356,6 +371,12 @@ export default {
           onePiece: "One Piece",
           silent: "Silencieux",
         },
+      },
+      spotify: {
+        title: "Spotify",
+        enableLabel: "Visibilité du composant Spotify",
+        enabled: "Activé",
+        disabled: "Désactivé",
       },
     },
 

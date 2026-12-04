@@ -5,7 +5,7 @@ import { Firestore } from "firebase/firestore";
 import Image from "next/image";
 import Title from "@/components/Title/Title";
 import { useI18n } from "@/locales/client";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import {
   AlertDialog,
   Button,

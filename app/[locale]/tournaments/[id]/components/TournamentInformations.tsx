@@ -20,7 +20,7 @@ export default function TournamentInformations() {
   const totalSteps = steps.length;
 
   return (
-    <div className="flex flex-row flex-wrap gap-6 mt-4 px-1">
+    <div className="flex flex-row flex-wrap gap-6 px-1">
       <div className="flex flex-col gap-0.5">
         <span className="text-zinc-500 text-xs uppercase tracking-wide">
           {t("tournaments.runner.info.players")}

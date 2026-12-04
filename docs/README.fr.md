@@ -91,7 +91,7 @@ const firebaseConfig = {
   projectId: "your-project",
   storageBucket: "your-project.firebasestorage.app",
   messagingSenderId: "000000000000",
-  appId: "1:000000000000:web:..."
+  appId: "1:000000000000:web:...",
 };
 ```
 

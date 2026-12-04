@@ -5,10 +5,12 @@ import { Badge, Card, Text } from "@radix-ui/themes";
 import { useTournaments } from "@/contexts/TournamentsContext";
 import Title from "@/components/Title/Title";
 import { useI18n } from "@/locales/client";
+import { useRouter } from "next/navigation";
 
 export default function LastTournaments(): ReactNode {
   const t = useI18n();
   const { tournaments } = useTournaments();
+  const router = useRouter();
 
   return (
     <Card className={"w-full"}>
@@ -25,7 +27,13 @@ export default function LastTournaments(): ReactNode {
             : null;
 
           return (
-            <div key={index} className={"flex flex-row gap-3 items-center"}>
+            <div
+              key={index}
+              className={
+                "flex flex-row gap-3 items-center hover:cursor-pointer"
+              }
+              onClick={() => router.replace(`/tournaments/${tournament.id}`)}
+            >
               <Badge
                 size={"3"}
                 color={tournament.finished ? "green" : "indigo"}

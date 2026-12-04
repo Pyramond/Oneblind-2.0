@@ -5,7 +5,6 @@ import {
   TournamentParticipation,
 } from "@/interfaces/tournament.interface";
 import { BlindStructure } from "@/interfaces/blindStructure.interface";
-import { useI18n } from "@/locales/client";
 import DisplayBlind from "@/app/[locale]/tournaments/[id]/components/DisplayBlind";
 import Timer from "@/app/[locale]/tournaments/[id]/components/Timer";
 import ToolBar from "@/app/[locale]/tournaments/[id]/components/ToolBar";
@@ -29,9 +28,8 @@ interface Props {
 }
 
 function TournamentRunnerContent() {
-  const { tournament, step, currentStep, remaining, goToPrev, goToNext } =
+  const { tournament, step, currentStep, goToPrev, goToNext } =
     useTournamentRunner();
-  const t = useI18n();
 
   return (
     <div className="flex flex-col h-screen w-full">
@@ -46,10 +44,10 @@ function TournamentRunnerContent() {
             {tournament.name}
           </span>
         </div>
-        <Clock />
-        <span className="text-zinc-500 dark:text-zinc-400 text-lg">
-          {t("tournaments.runner.players", { count: remaining.length })}
-        </span>
+        <TournamentInformations />
+        <div className={"flex flex-row items-center gap-3"}>
+          <Clock />
+        </div>
       </header>
       <div className="grid grid-cols-2 grid-rows-2 flex-1">
         <Card className="m-6">
@@ -68,7 +66,6 @@ function TournamentRunnerContent() {
 
         <Card className="m-6">
           <ToolBar />
-          <TournamentInformations />
           <SpotifyDisplay />
         </Card>
 

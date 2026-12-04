@@ -10,7 +10,8 @@ import { StarFilledIcon } from "@radix-ui/react-icons";
 import calculatePoints from "@/utils/calculatePoints";
 
 export default function TournamentEndModal() {
-  const { remaining, rankings, finishTournament, getParticipations } = useTournamentRunner();
+  const { remaining, rankings, finishTournament, getParticipations } =
+    useTournamentRunner();
   const { getUserById } = useUsers();
   const t = useI18n();
   const router = useRouter();

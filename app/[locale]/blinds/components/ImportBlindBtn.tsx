@@ -20,7 +20,10 @@ export default function ImportBlindBtn() {
     const reader = new FileReader();
     reader.onload = (event) => {
       try {
-        const parsed = JSON.parse(event.target?.result as string) as Pick<BlindStructure, "name" | "steps">;
+        const parsed = JSON.parse(event.target?.result as string) as Pick<
+          BlindStructure,
+          "name" | "steps"
+        >;
         addBlindStructure({ id: "", ...parsed });
       } catch {
         console.error("Invalid JSON file");
@@ -60,14 +63,14 @@ export default function ImportBlindBtn() {
 
       <Dialog.Root>
         <Dialog.Trigger>
-          <Button color="gray">
-            {t("blinds.import.btn")}
-          </Button>
+          <Button color="gray">{t("blinds.import.btn")}</Button>
         </Dialog.Trigger>
 
         <Dialog.Content>
           <Dialog.Title>{t("blinds.import.title")}</Dialog.Title>
-          <Dialog.Description size="2" mb="4">{t("blinds.import.description")}</Dialog.Description>
+          <Dialog.Description size="2" mb="4">
+            {t("blinds.import.description")}
+          </Dialog.Description>
 
           <div className="flex flex-col gap-4">
             <Button onClick={() => inputRef.current?.click()}>
@@ -91,7 +94,9 @@ export default function ImportBlindBtn() {
             </div>
 
             {linkError && (
-              <p className="text-red-500 text-sm">{t("blinds.import.invalidLink")}</p>
+              <p className="text-red-500 text-sm">
+                {t("blinds.import.invalidLink")}
+              </p>
             )}
           </div>
 

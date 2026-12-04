@@ -1,14 +1,11 @@
 "use client";
 
 import { useParams } from "next/navigation";
-import { useEffect, useState } from "react";
 import User from "@/interfaces/user";
-import { Avatar, Card, Badge, Skeleton, IconButton } from "@radix-ui/themes";
+import { Avatar, Card, Badge, Skeleton } from "@radix-ui/themes";
 import Title from "@/components/Title/Title";
 import { useI18n } from "@/locales/client";
 import { useUsers } from "@/contexts/UsersContext";
-import Link from "next/link";
-import { ArrowLeftIcon } from "@radix-ui/react-icons";
 import PlayerHistory from "@/app/[locale]/players/[id]/components/PlayerHistory";
 import GoBackBtn from "@/components/GoBackBtn";
 
@@ -20,11 +17,7 @@ export default function PlayerProfilePage() {
   const t = useI18n();
   const { getUserById } = useUsers();
 
-  const [user, setUser] = useState<User | undefined>();
-
-  useEffect(() => {
-    setUser(getUserById(id));
-  }, [id, getUserById]);
+  const user: User | undefined = getUserById(id);
 
   const creationDate = user
     ? new Date(user.creationDate.seconds * 1000).toLocaleDateString(locale, {
@@ -37,7 +30,7 @@ export default function PlayerProfilePage() {
   return (
     <div className={"flex flex-col gap-13"}>
       <div>
-          <GoBackBtn />
+        <GoBackBtn />
       </div>
 
       <div className="flex justify-center px-6">

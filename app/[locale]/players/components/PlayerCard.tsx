@@ -34,7 +34,10 @@ export default function PLayerCard({ user }: { user: User }) {
     <>
       <ContextMenu.Root key={user.id}>
         <ContextMenu.Trigger>
-          <Link className={"hover:cursor-pointer block h-full"} href={`/players/${user.id}`}>
+          <Link
+            className={"hover:cursor-pointer block h-full"}
+            href={`/players/${user.id}`}
+          >
             <Card className="h-full">
               <Flex gap="3" align="center">
                 <Avatar

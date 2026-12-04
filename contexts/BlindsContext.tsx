@@ -21,6 +21,7 @@ import { log } from "@/utils/log";
 
 type BlindContextType = {
   blindStructures: BlindStructure[];
+  loading: boolean;
   addBlindStructure: (structure: BlindStructure) => void;
   removeBlindStructure: (id: string) => void;
   getBlindStructureById: (id: string | undefined) => BlindStructure | undefined;
@@ -31,6 +32,7 @@ const BlindsContext = createContext<BlindContextType | null>(null);
 
 export function BlindProvider({ children }: { children: ReactNode }) {
   const [blindStructures, setBlindStructures] = useState<BlindStructure[]>([]);
+  const [loading, setLoading] = useState<boolean>(true);
 
   async function addBlindStructure(structure: BlindStructure): Promise<void> {
     const db = getFirebaseConfig();
@@ -63,7 +65,10 @@ export function BlindProvider({ children }: { children: ReactNode }) {
 
   async function update(): Promise<void> {
     const db = getFirebaseConfig();
-    if (!db) return;
+    if (!db) {
+      setLoading(false);
+      return;
+    }
     try {
       const q = query(collection(db, "blind_structures"));
       const querySnapshot = await getDocs(q);
@@ -79,6 +84,8 @@ export function BlindProvider({ children }: { children: ReactNode }) {
       setBlindStructures(blindStructuresList);
     } catch (error) {
       console.error("Error fetching blind structures:", error);
+    } finally {
+      setLoading(false);
     }
   }
 
@@ -92,6 +99,7 @@ export function BlindProvider({ children }: { children: ReactNode }) {
     <BlindsContext.Provider
       value={{
         blindStructures,
+        loading,
         addBlindStructure,
         removeBlindStructure,
         getBlindStructureById,

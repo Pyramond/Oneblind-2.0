@@ -3,7 +3,7 @@
 import { usePathname } from "next/navigation";
 import { ReactNode } from "react";
 import MobileBlock from "@/components/MobileBlock";
-import {usePreviousRoute} from "@/contexts/usePreviousRoute";
+import { usePreviousRoute } from "@/contexts/usePreviousRoute";
 
 export default function LayoutChrome({
   children,
@@ -15,14 +15,16 @@ export default function LayoutChrome({
   aside: ReactNode;
 }) {
   const pathname = usePathname();
-  const isTournamentPage = /\/tournaments\/[^/]+/.test(pathname);
+  let isTournamentPage = /\/tournaments\/[^/]+/.test(pathname);
+
+  if (pathname.endsWith("/summary")) isTournamentPage = false;
+
+  // Tournament pages are not tracked as previous route
+  usePreviousRoute(!isTournamentPage);
 
   if (isTournamentPage) {
     return <MobileBlock>{children}</MobileBlock>;
   }
-
-  // eslint-disable-next-line react-hooks/rules-of-hooks
-  usePreviousRoute();
 
   return (
     <MobileBlock>

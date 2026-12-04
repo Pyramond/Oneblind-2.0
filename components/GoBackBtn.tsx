@@ -5,12 +5,15 @@ import { goBack } from "@/utils/goBack";
 import { ArrowLeftIcon } from "@radix-ui/react-icons";
 
 export default function GoBackBtn(): ReactNode {
+  const router = useRouter();
 
-    const router = useRouter();
-
-    return (
-        <IconButton variant={"ghost"} radius={"full"} onClick={() => goBack(router)}>
-            <ArrowLeftIcon width={30} height={30} />
-        </IconButton>
-    )
+  return (
+    <IconButton
+      variant={"ghost"}
+      radius={"full"}
+      onClick={() => goBack(router)}
+    >
+      <ArrowLeftIcon width={30} height={30} />
+    </IconButton>
+  );
 }

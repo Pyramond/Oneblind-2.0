@@ -6,6 +6,7 @@ import { useI18n } from "@/locales/client";
 import { Badge, Button, Flex, Separator, Text } from "@radix-ui/themes";
 import Title from "@/components/Title/Title";
 import type { PlaybackState, Track, Episode } from "@spotify/web-api-ts-sdk";
+import { useSettings } from "@/contexts/SettingsContext";
 
 type DisplayState = "prompt" | "active" | "declined";
 
@@ -96,6 +97,7 @@ export default function SpotifyDisplay() {
   const t = useI18n();
   const [state, setState] = useState<DisplayState>("prompt");
   const [playback, setPlayback] = useState<PlaybackState | null>(null);
+  const { spotify } = useSettings();
 
   /* eslint-disable react-hooks/set-state-in-effect */
   useLayoutEffect(() => {
@@ -130,6 +132,8 @@ export default function SpotifyDisplay() {
     localStorage.setItem(STORAGE_KEY, "false");
     setState("declined");
   };
+
+  if (!spotify.visible) return null;
 
   return (
     <>

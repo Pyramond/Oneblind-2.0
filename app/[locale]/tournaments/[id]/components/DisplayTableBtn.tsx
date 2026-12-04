@@ -5,6 +5,8 @@ import { useUsers } from "@/contexts/UsersContext";
 import User from "@/interfaces/user";
 import { useEffect, useState } from "react";
 import { TournamentParticipation } from "@/interfaces/tournament.interface";
+import ToolBarBtn from "@/app/[locale]/tournaments/[id]/components/ToolBarBtn";
+import { ViewGridIcon } from "@radix-ui/react-icons";
 
 export default function DisplayTableBtn() {
   const t = useI18n();
@@ -32,9 +34,11 @@ export default function DisplayTableBtn() {
   return (
     <Dialog.Root>
       <Dialog.Trigger>
-        <Button color={"gray"} variant={"soft"}>
-          {t("tournaments.runner.table.btn")}
-        </Button>
+        <ToolBarBtn
+          size={"medium"}
+          title={t("tournaments.runner.table.btn")}
+          icon={<ViewGridIcon />}
+        />
       </Dialog.Trigger>
 
       <Dialog.Content maxWidth="450px">

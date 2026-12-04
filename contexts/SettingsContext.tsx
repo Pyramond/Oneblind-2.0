@@ -11,6 +11,11 @@ import { ColorName } from "@/interfaces/colorName";
 import { RadiusType } from "@/interfaces/radius.interface";
 import { LogoTheme } from "@/interfaces/logoTheme.interface";
 import { AlertSound } from "@/interfaces/alert.interface";
+import {
+  defaultSpotifySettings,
+  SpotifySettings,
+  spotifyStyles,
+} from "@/interfaces/spotify.interface";
 
 type SettingsContextType = {
   theme: "dark" | "light";
@@ -18,11 +23,13 @@ type SettingsContextType = {
   radius: RadiusType;
   logoTheme: LogoTheme;
   alertSound: AlertSound;
+  spotify: SpotifySettings;
   setTheme: (theme: "dark" | "light") => void;
   setColor: (color: ColorName) => void;
   setRadius: (radius: RadiusType) => void;
   setLogoTheme: (logoTheme: LogoTheme) => void;
   setAlertSound: (alertSound: AlertSound) => void;
+  setSpotify: (spotify: SpotifySettings) => void;
 };
 
 const SettingsContext = createContext<SettingsContextType | null>(null);
@@ -63,13 +70,33 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
     return (saved as AlertSound) || "default";
   });
 
+  const [spotify, setSpotify] = useState<SpotifySettings>(() => {
+    if (typeof window === "undefined") return defaultSpotifySettings;
+
+    try {
+      const saved = JSON.parse(localStorage.getItem("spotify") ?? "null");
+      return {
+        visible:
+          typeof saved?.visible === "boolean"
+            ? saved.visible
+            : defaultSpotifySettings.visible,
+        style: spotifyStyles.includes(saved?.style)
+          ? saved.style
+          : defaultSpotifySettings.style,
+      };
+    } catch {
+      return defaultSpotifySettings;
+    }
+  });
+
   useEffect(() => {
     localStorage.setItem("theme", theme);
     localStorage.setItem("color", color);
     localStorage.setItem("radius", radius);
     localStorage.setItem("logoTheme", logoTheme);
     localStorage.setItem("alertSound", alertSound);
-  }, [theme, color, radius, logoTheme, alertSound]);
+    localStorage.setItem("spotify", JSON.stringify(spotify));
+  }, [theme, color, radius, logoTheme, alertSound, spotify]);
 
   return (
     <SettingsContext.Provider
@@ -79,11 +106,13 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
         radius,
         logoTheme,
         alertSound,
+        spotify,
         setTheme,
         setColor,
         setRadius,
         setLogoTheme,
         setAlertSound,
+        setSpotify,
       }}
     >
       {children}

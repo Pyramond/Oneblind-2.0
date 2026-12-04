@@ -11,6 +11,17 @@ export default {
     open: "Open",
     error: "Error",
     edit: "Edit",
+
+    remaining: "remaining",
+
+    time: "time",
+
+    poker: {
+      chips: "chips",
+      blind: "Blind structure",
+      rebuy: "recave",
+      addOn: "addOn",
+    },
   },
 
   spotify: {
@@ -214,6 +225,7 @@ export default {
         title: "Eliminate a player",
         description: "Select the player to eliminate from the tournament.",
       },
+      addon: "Add-On",
       rebuy: "Rebuy",
       rebuys: "Rebuys",
       endModal: {
@@ -256,6 +268,8 @@ export default {
       blindStructureNotFound: "Blind structure not found",
       blindStructureNotFoundTooltipContent:
         "The blind structure is missing or has been deleted. The tournament cannot be started.",
+
+      summary: "Summary",
     },
   },
 
@@ -362,6 +376,12 @@ export default {
           onePiece: "One Piece",
           silent: "Silent",
         },
+      },
+      spotify: {
+        title: "Spotify",
+        enableLabel: "Spotify component visibility",
+        enabled: "Enabled",
+        disabled: "Disabled",
       },
     },
 

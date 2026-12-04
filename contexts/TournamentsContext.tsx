@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  EndingInformation,
   Tournament,
   TournamentParticipation,
 } from "@/interfaces/tournament.interface";
@@ -28,6 +29,7 @@ import { log } from "@/utils/log";
 type TournamentsContextType = {
   tournaments: Array<Tournament>;
   participations: Array<TournamentParticipation>;
+  loading: boolean;
   update: () => Promise<void>;
   addTournament: (tournament: Tournament, playerIds: string[]) => Promise<void>;
   updateTournament: (
@@ -49,7 +51,10 @@ type TournamentsContextType = {
     rank: number,
     points: number,
   ) => Promise<void>;
-  finishTournament: (id: string) => Promise<void>;
+  finishTournament: (
+    id: string,
+    endingInformation: EndingInformation,
+  ) => Promise<void>;
 };
 
 const TournamentContext = createContext<TournamentsContextType | null>(null);
@@ -59,10 +64,14 @@ export function TournamentProvider({ children }: { children: ReactNode }) {
   const [participations, setParticipations] = useState<
     TournamentParticipation[]
   >([]);
+  const [loading, setLoading] = useState<boolean>(true);
 
   const update = async () => {
     const db = getFirebaseConfig();
-    if (!db) return;
+    if (!db) {
+      setLoading(false);
+      return;
+    }
     try {
       const q = query(collection(db, "tournaments"));
       const querySnapshot = await getDocs(q);
@@ -75,6 +84,7 @@ export function TournamentProvider({ children }: { children: ReactNode }) {
         startingStack: doc.data().startingStack,
         date: doc.data().date,
         finished: doc.data().finished,
+        endingInformation: doc.data().endingInformation,
       }));
 
       setTournaments(tournamentsList);
@@ -92,6 +102,8 @@ export function TournamentProvider({ children }: { children: ReactNode }) {
       setParticipations(participationsList);
     } catch (error) {
       console.error("Error fetching tournaments:", error);
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -215,11 +227,17 @@ export function TournamentProvider({ children }: { children: ReactNode }) {
     }
   };
 
-  const finishTournament = async (id: string) => {
+  const finishTournament = async (
+    id: string,
+    endingInformation: EndingInformation,
+  ) => {
     const db = getFirebaseConfig();
     if (!db) return;
     try {
-      await updateDoc(doc(db, "tournaments", id), { finished: true });
+      await updateDoc(doc(db, "tournaments", id), {
+        finished: true,
+        endingInformation: endingInformation,
+      });
       await log("tournaments", "update", `${id}: finished`);
       await update();
     } catch (error) {
@@ -273,6 +291,7 @@ export function TournamentProvider({ children }: { children: ReactNode }) {
       value={{
         tournaments,
         participations,
+        loading,
         addTournament,
         updateTournament,
         update,

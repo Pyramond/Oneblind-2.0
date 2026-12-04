@@ -83,9 +83,11 @@ export default function TournamentCard({
           </div>
 
           {tournament.finished ? (
-            <Badge color={"green"} size={"3"}>
-              {t("tournaments.card.finished")}
-            </Badge>
+            <Link href={`/tournaments/${tournament.id}/summary`}>
+              <Button variant="soft" color={"green"}>
+                {t("tournaments.card.summary")}
+              </Button>
+            </Link>
           ) : (
             <Link href={`/tournaments/${tournament.id}`}>
               <Button variant="soft">{t("common.open")}</Button>

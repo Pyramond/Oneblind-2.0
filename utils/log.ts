@@ -36,7 +36,11 @@ async function getLogs(count?: number): Promise<Log[]> {
 
   try {
     const q = count
-      ? query(collection(db, "logs"), orderBy("creationDate", "desc"), limit(count))
+      ? query(
+          collection(db, "logs"),
+          orderBy("creationDate", "desc"),
+          limit(count),
+        )
       : query(collection(db, "logs"), orderBy("creationDate", "desc"));
     const snapshot = await getDocs(q);
     return snapshot.docs.map((doc) => ({
